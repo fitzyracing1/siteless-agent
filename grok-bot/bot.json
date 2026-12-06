@@ -1,0 +1,5 @@
+{
+  "profile": { "name": "Siteless Agent", "description": "Runs a personal Telegram agent that checks in with people daily and chats back, with no website and no open port. You approve what it sends." },
+  "skills": ["siteless-agent", "siteless-agent-getting-started"],
+  "gettingStarted": "siteless-agent-getting-started"
+}
