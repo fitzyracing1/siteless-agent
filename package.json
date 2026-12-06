@@ -1,0 +1,29 @@
+{
+  "name": "siteless-agent",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A personal Telegram agent that checks in with you every day, with no website and no listening port. Controlled through Grok Bot.",
+  "license": "MIT",
+  "author": "Joshua Almeida",
+  "type": "module",
+  "bin": {
+    "siteless-agent": "bin/cli.mjs",
+    "siteless-agent-mcp": "bin/mcp.mjs",
+    "siteless-agent-runner": "bin/runner.mjs"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning bin/mcp.mjs",
+    "cli": "node --disable-warning=ExperimentalWarning bin/cli.mjs",
+    "setup": "node --disable-warning=ExperimentalWarning scripts/setup.mjs",
+    "templates": "node scripts/build-templates.mjs",
+    "templates:check": "node scripts/build-templates.mjs --check",
+    "test": "node --disable-warning=ExperimentalWarning --test \"test/*.test.mjs\"",
+    "run": "node --disable-warning=ExperimentalWarning bin/runner.mjs"
+  },
+  "dependencies": {
+    "@fitzyracing/siteless-core": "0.1.0"
+  }
+}

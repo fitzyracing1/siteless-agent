@@ -1,0 +1,34 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: ['22', '24']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          registry-url: https://registry.npmjs.org
+          cache: npm
+      - run: npm ci
+      - run: node --version
+      - name: Tests (service, MCP, setup, Grok Bot template, no-listener, no-secrets)
+        run: npm test
+      - name: Grok Bot template in sync with SKILL.md files
+        run: npm run templates:check
+      - name: One-command setup (twice, to prove it is idempotent)
+        run: |
+          npm run --silent setup -- --data-dir "$RUNNER_TEMP/siteless"
+          npm run --silent setup -- --data-dir "$RUNNER_TEMP/siteless" --skip-tests
+      - name: No secrets or committed databases
+        run: |
+          ! git ls-files | grep -E '\.(db|sqlite|pem|key)$|(^|/)\.env'
+          ! git grep -nE '(AKIA[0-9A-Z]{16}|gh[pousr]_[A-Za-z0-9]{30,}|sk_live_[A-Za-z0-9]{10,})'
